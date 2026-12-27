@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DSH.ad · DeepSeek Harness 插件索引</title>
+<meta name="description" content="DeepSeek Harness (DSH) 插件索引：9000+ 社区插件，中文搜索，带兼容性实测标记。社区维护，非官方。">
+<meta property="og:title" content="DSH.ad · DeepSeek Harness 插件索引">
+<meta property="og:description" content="9000+ DSH 插件，中文可搜，带兼容性实测标记。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="./">DSH<span>.ad</span></a>
+    <span class="tag">社区维护 · 非官方</span>
+    <nav class="topnav">
+      <a href="#how">怎么用索引</a>
+      <a href="index.json" target="_blank" rel="noopener">index.json</a>
+      <a href="https://github.com/maoyaa1993/dsh-ad" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <h1>DeepSeek Harness 插件索引</h1>
+    <p class="sub">把社区里能装的 DSH 插件放在一处：能按中文搜、能看 <b>兼容性实测标记</b>、能一键复制安装命令。<br>还自带一份可直接加进 DSH「发现」的插件索引文件。</p>
+    <div class="cta">
+      <a class="btn primary" href="#how">把索引加进 DSH</a>
+      <a class="btn" href="index.json" target="_blank" rel="noopener">看 index.json</a>
+    </div>
+  </section>
+
+  <section class="stats" id="stats" aria-label="统计">
+    <div class="stat"><div class="num" id="stat-total">–</div><div class="lbl">插件</div></div>
+    <div class="stat ok"><div class="num" id="stat-ok">–</div><div class="lbl">实测可用</div></div>
+    <div class="stat bad"><div class="num" id="stat-bad">–</div><div class="lbl">实测不兼容</div></div>
+    <div class="stat pend"><div class="num" id="stat-pend">–</div><div class="lbl">兼容待定</div></div>
+    <div class="stat"><div class="num" id="stat-untested">–</div><div class="lbl">未测</div></div>
+  </section>
+  <p class="note" id="note">兼容性数据来自社区 dsh-plugin-radar 快照（<span id="snap">…</span>），并非本站在此版本上逐个实测。</p>
+
+  <section class="controls">
+    <div class="searchrow">
+      <input id="q" type="search" placeholder="搜插件名、作者、描述…（支持中文）" autocomplete="off" spellcheck="false">
+      <select id="sort" aria-label="排序">
+        <option value="default">默认排序（按名称）</option>
+        <option value="stars">Star 最多</option>
+        <option value="dl">近 30 天下载最多</option>
+        <option value="recent">最近更新</option>
+      </select>
+      <label class="toggle"><input type="checkbox" id="onlyok"> 只看实测可用</label>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div class="countline"><span id="count">…</span></div>
+  </section>
+
+  <section id="grid" class="grid" aria-live="polite"></section>
+  <div id="morewrap" class="morewrap" hidden>
+    <button id="more" class="btn">加载更多</button>
+  </div>
+
+  <section class="how" id="how">
+    <h2>怎么把这个索引用在 DSH 里</h2>
+    <ol class="steps">
+      <li><b>打开自定义索引</b>：DSH → 插件（Plugins）→ 实验性插件 → 打开「自定义插件索引」开关。</li>
+      <li><b>添加索引源</b>：「发现」标签 → 添加索引源 → 填 <code>https://dsh.ad/index.json</code>。</li>
+      <li><b>搜索安装</b>：在「发现」里搜索、看卡片，确认来源（npm 包 / Git）后再点安装。</li>
+    </ol>
+    <p class="warn">索引是第三方内容：DSH 只校验格式，不验证插件的标题、描述与来源。装插件前请自行核对；插件会以你的权限运行代码。</p>
+    <p class="cli">命令行装单个插件：<code id="cli-example">dsh plugin --profile web add &lt;插件名&gt;</code></p>
+  </section>
+
+  <section class="about">
+    <h2>数据从哪来</h2>
+    <ul>
+      <li>插件清单与版本：<a href="https://github.com/awesome-dsh-plugin/awesome-dsh-plugin" target="_blank" rel="noopener">awesome-dsh-plugin</a> 的 npm 索引 <code>dsh-plugin-catalog</code>（CC0-1.0）。</li>
+      <li>兼容性标记：<a href="https://github.com/AdamPlatin123/dsh-plugin-radar" target="_blank" rel="noopener">dsh-plugin-radar</a> 快照（MIT）。未匹配到的插件标「未测」。</li>
+      <li>本站每 24 小时重新拉取并生成 <code>index.json</code> / <code>data.json</code>（见 <a href="https://github.com/maoyaa1993/dsh-ad" target="_blank" rel="noopener">GitHub 仓库</a>）。</li>
+    </ul>
+    <p class="disclaimer">DSH.ad 是社区项目，与 DeepSeek 无关联；「DeepSeek Harness」「DSH」名称与商标归其所有者。如本站内容有误，欢迎到 GitHub 提 issue。</p>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <span id="generated">数据生成时间：…</span>
+    <span> · </span>
+    <a href="index.json">index.json</a>
+    <span> · </span>
+    <a href="https://github.com/maoyaa1993/dsh-ad">源码 / 反馈</a>
+  </div>
+</footer>
+
+<script src="app.js" defer></script>
+</body>
+</html>
